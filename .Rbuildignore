@@ -1,0 +1,7 @@
+^renv$
+^renv\.lock$
+data/*
+assets/*
+renv/*
+.github/*
+.gitignore

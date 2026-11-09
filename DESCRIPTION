@@ -1,0 +1,18 @@
+Package: dercscholarship
+Title: derc-scholarship
+Version: 26.11
+Description: Simple bibliometric analysis of DERC publications.
+Authors@R: person("Simon", "Goring",
+  email = "simon.goring@ubc.ca",
+  role = c("cre", "aut"),
+  comment = c(ORCID = "https://orcid.org/0000-0002-2700-4605"))
+License: MIT
+Depends: R (>= 4.0.0)
+Suggests:
+  testthat,
+  lintr
+Imports:
+  assertthat
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
