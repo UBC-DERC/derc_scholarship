@@ -5,3 +5,5 @@ assets/*
 renv/*
 .github/*
 .gitignore
+^.*\.Rproj$
+^\.Rproj\.user$
