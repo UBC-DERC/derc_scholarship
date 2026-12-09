@@ -1,0 +1,25 @@
+version: 2026.12
+title: DERC Publication Network
+author: Simon Goring
+researchers:
+- researcher:
+  - id: "A5013261223"
+    name: "Marina A G Von, Keyserlingk"
+    startYear: 2002
+    endYear: None
+  - id: "A5073166765"
+    name: "Daniel M Weary"
+    startYear: 1997
+    endYear: None
+  - id: "A5054670630"
+    name: "Ronaldo L A Cerri"
+    startYear: 2011
+    endYear: None
+  - id: "A5103913057"
+    name: "Leluo L Guan"
+    startYear: 2024
+    endYear: None
+keywords:
+  cutoff: 2
+  transform: None
+  minScore: 0.5
