@@ -52,3 +52,6 @@ rsconnect/
 
 
 .env
+src/derc_scholarship/__pycache__/
+
+tests/__pycache__/
