@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DERC Keyword Explorer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5.0.28/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5.0.28/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5.0.28/700.css">
+<link rel="stylesheet" href="css/wordcloud.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-cloud@1.2.7/build/d3.layout.cloud.js"></script>
+<script src="js/exclude.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<a href="#stage" class="skip">Skip to keywords</a>
+<div class="app" id="app">
+  <div class="bar">
+    <div><h1>DERC Keyword Explorer <span class="sub">click a keyword for its publications</span></h1></div>
+    <div class="views" role="group" aria-label="View">
+      <button class="seg" id="segCloud" aria-pressed="true">Cloud</button>
+      <button class="seg" id="segList" aria-pressed="false">List</button>
+    </div>
+  </div>
+  <main class="stage" id="stage">
+    <svg id="cloud" role="group" aria-label="Keyword cloud. Each keyword is a button; activate it to see its publications."></svg>
+    <div id="list" aria-label="Keywords, sorted by number of publications"><div class="kwgrid" id="kwgrid"></div></div>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="mTerm">
+  <div class="dwrap">
+    <div class="mhead">
+      <div><h2 class="term" id="mTerm">—</h2><div class="count" id="mCount"></div></div>
+      <button class="xbtn" id="mClose" aria-label="Close dialog">&times;</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Detail view">
+      <button class="tab" id="tabPubs" role="tab" aria-selected="true">Publications</button>
+      <button class="tab" id="tabYear" role="tab" aria-selected="false">By year</button>
+    </div>
+    <div class="mbody" id="mBody" role="tabpanel" tabindex="0"></div>
+  </div>
+</dialog>
+</body>
+</html>
