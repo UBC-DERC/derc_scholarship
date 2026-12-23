@@ -1,9 +1,0 @@
-^renv$
-^renv\.lock$
-data/*
-assets/*
-renv/*
-.github/*
-.gitignore
-^.*\.Rproj$
-^\.Rproj\.user$
