@@ -1,0 +1,44 @@
+name: build-and-deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:          # run manually (e.g. refresh data) from the Actions tab
+  # schedule:
+  #   - cron: "0 6 * * 1"      # optional weekly data refresh (Mon 06:00 UTC)
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --no-dev --frozen        # runtime deps only
+      - name: Build data into the site
+        env:
+          USER_EMAIL: ${{ secrets.USER_EMAIL }}
+          OPENALEX_KEY: ${{ secrets.OPENALEX_KEY }}
+        run: uv run derc-scholarship --out-dir site/data/output
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
