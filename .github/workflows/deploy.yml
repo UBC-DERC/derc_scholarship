@@ -19,17 +19,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
-          python-version: "3.12"
+          python-version: "3.15"
       - run: uv sync --no-dev --frozen        # runtime deps only
       - name: Build data into the site
         env:
           USER_EMAIL: ${{ secrets.USER_EMAIL }}
           OPENALEX_KEY: ${{ secrets.OPENALEX_KEY }}
         run: uv run derc-scholarship --out-dir site/data/output
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
           path: site
 
