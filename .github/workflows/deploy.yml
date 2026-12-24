@@ -29,6 +29,8 @@ jobs:
           USER_EMAIL: ${{ secrets.USER_EMAIL }}
           OPENALEX_KEY: ${{ secrets.OPENALEX_KEY }}
         run: uv run derc-scholarship --out-dir site/data/output
+      - name: Run the accessibility check to build badge
+        run: uv run --python 3.13 python -m derc_scholarship.a11y --serve site --out site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
           path: site

@@ -13,10 +13,14 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           python-version: "3.15"
-      - run: uv sync --frozen
-      - run: uv run ruff check
+      - name: Sync UV
+        run: uv sync --frozen
+      - name: Run the ruff check
+        run: uv run ruff check
       - run: uv run ruff format --check
-      - run: uv run pytest -q
+      - name: start the server for the accessibility tests.
+        run: uv run --python 3.13 playwright install --with-deps chromium
+      - run: uv run --python 3.13 pytest -q
       - name: Type check (ty)
         run: uv run ty check
         continue-on-error: true      # informational until the pre-existing type items are cleared

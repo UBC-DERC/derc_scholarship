@@ -57,3 +57,4 @@ src/derc_scholarship/__pycache__/
 tests/__pycache__/
 
 site/data/output/
+site/*.json
