@@ -58,3 +58,4 @@ tests/__pycache__/
 
 site/data/output/
 site/*.json
+reports/*.json
