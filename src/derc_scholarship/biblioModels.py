@@ -15,7 +15,7 @@ def _get_json(url, params, *, timeout=30.0):
     response = requests.get(url, params=params, timeout=timeout)
     if not response.ok:
         print(response.status_code, response.headers.get("WWW-Authenticate"))
-        print(response.text[:500])   # JSON error = OpenAlex; HTML/login = proxy/WAF
+        print(response.text[:500])  # JSON error = OpenAlex; HTML/login = proxy/WAF
     response.raise_for_status()
     return response.json()
 
@@ -86,13 +86,20 @@ def fetch_works(
     while cursor:
         page = fetch_page(
             url,
-            {"filter": f"author.id:{aid}", "per-page": per_page, "cursor": cursor, "mailto": email, "api_key": apikey, },
+            {
+                "filter": f"author.id:{aid}",
+                "per-page": per_page,
+                "cursor": cursor,
+                "mailto": email,
+                "api_key": apikey,
+            },
         )
         results.extend(page.get("results", []))
         if limit is not None and len(results) >= limit:
             return results[:limit]
         cursor = (page.get("meta") or {}).get("next_cursor")
     return results
+
 
 class Position(StrEnum):
     """Author's position in a publication.
@@ -211,7 +218,6 @@ class Author(BaseModel):
     @classmethod
     def from_openalex_author(cls, raw: dict[str, Any]) -> Author:
         """Pure parse of an OpenAlex author entity. No network; test against a fixture."""
-        stats: dict[str, Any] = raw.get("summary_stats") or {}
         institutions: list[dict[str, Any]] = raw.get("last_known_institutions") or []
         return cls(
             openalexid=raw["id"],

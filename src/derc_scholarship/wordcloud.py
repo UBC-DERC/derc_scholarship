@@ -8,7 +8,9 @@ from .initialize import KeywordConfig
 from .scale import scale
 
 
-def build_wordcloud(publications: list[Publication], keywords: KeywordConfig) -> list[dict[str, Any]]:
+def build_wordcloud(
+    publications: list[Publication], keywords: KeywordConfig
+) -> list[dict[str, Any]]:
     """Aggregate publication keywords into word-cloud records.
 
     - keeps only KeywordRefs scoring >= keywords.min_score (when set),

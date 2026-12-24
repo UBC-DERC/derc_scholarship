@@ -30,8 +30,7 @@ def build_publications(publications: list[Publication]) -> dict[str, dict[str, A
             "type": pub.type,
             "source": pub.source.display_name if pub.source else None,
             "authors": [
-                {"id": a.author.openalexid, "name": a.author.display_name}
-                for a in pub.authorships
+                {"id": a.author.openalexid, "name": a.author.display_name} for a in pub.authorships
             ],
             "topic": pub.primary_topic.display_name if pub.primary_topic else None,
             "field": pub.primary_topic.field if pub.primary_topic else None,
