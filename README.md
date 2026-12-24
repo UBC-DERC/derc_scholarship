@@ -20,6 +20,7 @@ The aim of this tool is to met the following goals:
   * Given a starting set of individuals, the tool itself should be able to update periodically, removing the need to manually add new entries.
 * The tool should render a website that is fully accessible (WCAG 2.1 AA)
   * We will use SVG elements, ARIA labels, and implement testing in the CI steps.
+  * The WCAG badge should always show passing.
 * The tool should be simple to configure.
   * A small [`init.yaml`](init.yaml) file controls who gets added to the wordcloud, with simple flags to customize time periods.
   * Keywords can be excluded using an [`exclude.js`](site/js/exclude.js) file where they are out of scope, or incorrect.

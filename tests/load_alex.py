@@ -1,4 +1,3 @@
-
 OA_URL: str = "https://api.openalex.org"
 
 
