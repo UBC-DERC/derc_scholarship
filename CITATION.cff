@@ -1,4 +1,4 @@
-# Note you can add multiple authors to this citation file 
+# Note you can add multiple authors to this citation file
 # by following the convention already established here.
 # The full citation schema guide is here:
 # https://github.com/citation-file-format/citation-file-format/blob/1.2.0/schema-guide.md
@@ -6,13 +6,17 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 authors:
+  - family-names: "Yuan"
+    given-names: "Vivian"
+    orcid: https://orcid.org/0009-0000-3888-265X
+    affiliation: University of British Columbia
   - family-names: "Goring"
     given-names: "Simon"
-    orcid: https://orcid.org/0000-0002-2700-4605 
-    affiliation: University of British Columbia 
-abstract: "Simple bibliometric analysis of DERC publications."
+    orcid: https://orcid.org/0000-0002-2700-4605
+    affiliation: University of British Columbia
+abstract: "Bibliometric analysis and visualization of scientific publications using OpenAlex."
 title: derc-scholarship
-version: 26.11
-date-released: 2026-11-09
-url: https://github.com//dercscholarship
+version: 26.12
+date-released: 2026-12-24
+url: https://github.com//derc_scholarship
 license: MIT
